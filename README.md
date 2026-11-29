@@ -1200,6 +1200,7 @@
 | [1164-product-price-at-a-given-date](https://github.com/mdmanjar/leetcode-solutions/tree/main/1164-product-price-at-a-given-date/) | Medium |
 | [1179-reformat-department-table](https://github.com/mdmanjar/leetcode-solutions/tree/main/1179-reformat-department-table/) | Easy |
 | [1251-average-selling-price](https://github.com/mdmanjar/leetcode-solutions/tree/main/1251-average-selling-price/) | Easy |
+| [1321-restaurant-growth](https://github.com/mdmanjar/leetcode-solutions/tree/main/1321-restaurant-growth/) | Medium |
 | [1378-replace-employee-id-with-the-unique-identifier](https://github.com/mdmanjar/leetcode-solutions/tree/main/1378-replace-employee-id-with-the-unique-identifier/) | Easy |
 | [1407-top-travellers](https://github.com/mdmanjar/leetcode-solutions/tree/main/1407-top-travellers/) | Easy |
 | [1484-group-sold-products-by-the-date](https://github.com/mdmanjar/leetcode-solutions/tree/main/1484-group-sold-products-by-the-date/) | Easy |
