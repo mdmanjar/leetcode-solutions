@@ -1212,6 +1212,7 @@
 | [1661-average-time-of-process-per-machine](https://github.com/mdmanjar/leetcode-solutions/tree/main/1661-average-time-of-process-per-machine/) | Easy |
 | [1667-fix-names-in-a-table](https://github.com/mdmanjar/leetcode-solutions/tree/main/1667-fix-names-in-a-table/) | Easy |
 | [1683-invalid-tweets](https://github.com/mdmanjar/leetcode-solutions/tree/main/1683-invalid-tweets/) | Easy |
+| [1729-find-followers-count](https://github.com/mdmanjar/leetcode-solutions/tree/main/1729-find-followers-count/) | Easy |
 | [1890-the-latest-login-in-2020](https://github.com/mdmanjar/leetcode-solutions/tree/main/1890-the-latest-login-in-2020/) | Easy |
 | [1965-employees-with-missing-information](https://github.com/mdmanjar/leetcode-solutions/tree/main/1965-employees-with-missing-information/) | Easy |
 | [3436-find-valid-emails](https://github.com/mdmanjar/leetcode-solutions/tree/main/3436-find-valid-emails/) | Easy |
