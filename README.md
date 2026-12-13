@@ -1200,6 +1200,7 @@
 | [1164-product-price-at-a-given-date](https://github.com/mdmanjar/leetcode-solutions/tree/main/1164-product-price-at-a-given-date/) | Medium |
 | [1174-immediate-food-delivery-ii](https://github.com/mdmanjar/leetcode-solutions/tree/main/1174-immediate-food-delivery-ii/) | Medium |
 | [1179-reformat-department-table](https://github.com/mdmanjar/leetcode-solutions/tree/main/1179-reformat-department-table/) | Easy |
+| [1204-last-person-to-fit-in-the-bus](https://github.com/mdmanjar/leetcode-solutions/tree/main/1204-last-person-to-fit-in-the-bus/) | Medium |
 | [1251-average-selling-price](https://github.com/mdmanjar/leetcode-solutions/tree/main/1251-average-selling-price/) | Easy |
 | [1321-restaurant-growth](https://github.com/mdmanjar/leetcode-solutions/tree/main/1321-restaurant-growth/) | Medium |
 | [1378-replace-employee-id-with-the-unique-identifier](https://github.com/mdmanjar/leetcode-solutions/tree/main/1378-replace-employee-id-with-the-unique-identifier/) | Easy |
