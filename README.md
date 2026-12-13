@@ -1218,6 +1218,7 @@
 | [1741-find-total-time-spent-by-each-employee](https://github.com/mdmanjar/leetcode-solutions/tree/main/1741-find-total-time-spent-by-each-employee/) | Easy |
 | [1757-recyclable-and-low-fat-products](https://github.com/mdmanjar/leetcode-solutions/tree/main/1757-recyclable-and-low-fat-products/) | Easy |
 | [1789-primary-department-for-each-employee](https://github.com/mdmanjar/leetcode-solutions/tree/main/1789-primary-department-for-each-employee/) | Easy |
+| [1795-rearrange-products-table](https://github.com/mdmanjar/leetcode-solutions/tree/main/1795-rearrange-products-table/) | Easy |
 | [1890-the-latest-login-in-2020](https://github.com/mdmanjar/leetcode-solutions/tree/main/1890-the-latest-login-in-2020/) | Easy |
 | [1965-employees-with-missing-information](https://github.com/mdmanjar/leetcode-solutions/tree/main/1965-employees-with-missing-information/) | Easy |
 | [3436-find-valid-emails](https://github.com/mdmanjar/leetcode-solutions/tree/main/3436-find-valid-emails/) | Easy |
