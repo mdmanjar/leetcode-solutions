@@ -1223,6 +1223,7 @@
 | [1795-rearrange-products-table](https://github.com/mdmanjar/leetcode-solutions/tree/main/1795-rearrange-products-table/) | Easy |
 | [1890-the-latest-login-in-2020](https://github.com/mdmanjar/leetcode-solutions/tree/main/1890-the-latest-login-in-2020/) | Easy |
 | [1965-employees-with-missing-information](https://github.com/mdmanjar/leetcode-solutions/tree/main/1965-employees-with-missing-information/) | Easy |
+| [3421-find-students-who-improved](https://github.com/mdmanjar/leetcode-solutions/tree/main/3421-find-students-who-improved/) | Medium |
 | [3436-find-valid-emails](https://github.com/mdmanjar/leetcode-solutions/tree/main/3436-find-valid-emails/) | Easy |
 | [3465-find-products-with-valid-serial-numbers](https://github.com/mdmanjar/leetcode-solutions/tree/main/3465-find-products-with-valid-serial-numbers/) | Easy |
 | [3570-find-books-with-no-available-copies](https://github.com/mdmanjar/leetcode-solutions/tree/main/3570-find-books-with-no-available-copies/) | Easy |
