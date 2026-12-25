@@ -1,11 +1,14 @@
 class Solution:
     def maxProfit(self, k: int, prices: List[int]) -> int:
 
-        @cache
-        def dfs(i,state,transaction):
+        @lru_cache(None)
 
-          return 0 if i== len(prices) or transaction==0 \
-            else (max(dfs(i+1,0,transaction-1)+prices[i],dfs(i+1,1,transaction)) if state \
-            else max(dfs(i+1,1,transaction)-prices[i],dfs(i+1,0,transaction)))
+        def dfs(i,state,max_transactions):
+            if i==len(prices) or max_transactions==0:return 0
 
+            if state==0:
+                return max(dfs(i+1,1,max_transactions)-prices[i],dfs(i+1,0,max_transactions))
+            else:
+                return max(dfs(i+1,0,max_transactions-1)+prices[i],dfs(i+1,1,max_transactions))
         return dfs(0,0,k)
+        
