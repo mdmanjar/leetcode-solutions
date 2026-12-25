@@ -1,42 +1,35 @@
 class Solution:
-    def findWords(self, board: List[List[str]], words: List[str]) -> List[str]:
+    def findWords(self, board: list[list[str]], words: list[str]) -> list[str]:
+        m,n=len(board),len(board[0])
         root={}
 
-        def add(word):
-            t=root
+        for word in words:
+            temp=root
 
             for c in word:
-                t=t.setdefault(c,{})
-
-            t['#']=word
-        
-        for word in words:add(word)
-
+                temp=temp.setdefault(c,{})
+            temp['#']=word
         ans=[]
-        m,n=len(board),len(board[0])
-        dirs=(-1,0,1,0)
 
-        def dfs(root,i,j):
+        def dfs(i,j,r):
 
-            if '#' in root:
-                ans.append(root['#'])
-                del root['#']
+            if r is None:return
+            if '#' in r:
+                ans.append(r['#'])
+                del r['#']
+            if not (-1<i<m and -1<j<n and board[i][j] in r):
+                return
 
             x=board[i][j]
-            board[i][j]='#'
 
-            for k in range(4):
-                u,v=i+dirs[k],j+dirs[3-k]
+            board[i][j]='.'
 
-                if -1<u<m and -1<v<n and board[u][v]!='#' and board[u][v] in root:
-                    dfs(root[board[u][v]],u,v)
-
+            dfs(i+1,j,r[x])
+            dfs(i,j-1,r[x])
+            dfs(i-1,j,r[x])
+            dfs(i,j+1,r[x])
             board[i][j]=x
-        
         for i in range(m):
             for j in range(n):
-                if board[i][j] in root:
-                    dfs(root[board[i][j]],i,j)
-        
-        return ans 
-        
+                dfs(i,j,root)
+        return ans
