@@ -1225,6 +1225,7 @@
 | [1890-the-latest-login-in-2020](https://github.com/mdmanjar/leetcode-solutions/tree/main/1890-the-latest-login-in-2020/) | Easy |
 | [1907-count-salary-categories](https://github.com/mdmanjar/leetcode-solutions/tree/main/1907-count-salary-categories/) | Medium |
 | [1965-employees-with-missing-information](https://github.com/mdmanjar/leetcode-solutions/tree/main/1965-employees-with-missing-information/) | Easy |
+| [3220-odd-and-even-transactions](https://github.com/mdmanjar/leetcode-solutions/tree/main/3220-odd-and-even-transactions/) | Medium |
 | [3421-find-students-who-improved](https://github.com/mdmanjar/leetcode-solutions/tree/main/3421-find-students-who-improved/) | Medium |
 | [3436-find-valid-emails](https://github.com/mdmanjar/leetcode-solutions/tree/main/3436-find-valid-emails/) | Easy |
 | [3465-find-products-with-valid-serial-numbers](https://github.com/mdmanjar/leetcode-solutions/tree/main/3465-find-products-with-valid-serial-numbers/) | Easy |
