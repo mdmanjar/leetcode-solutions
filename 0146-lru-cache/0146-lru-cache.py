@@ -1,56 +1,46 @@
 class Node:
-    def __init__(self,key,val):
+    def __init__(self,key=-1,val=-1,prev=None,next=None):
         self.key=key
         self.val=val
-        self.prev=None
-        self.next=None
-
+        self.prev=prev
+        self.next=next
+    
 class LRUCache:
 
     def __init__(self, capacity: int):
-        self.head=Node(-1,-1)
-        self.tail=Node(-1,-1)
+        self.sz=capacity
+        self.head=Node()
+        self.tail=Node()
         self.head.next=self.tail
         self.tail.prev=self.head
         self.mp={}
-        self.capacity=capacity
-        self.size=0
-    
-    def add(self,node):
-        node.next=self.head.next
-        node.next.prev=node
-        node.prev=self.head
-        self.head.next=node
-
-    def remove(self,node):
-        node.prev.next=node.next
-        node.next.prev=node.prev
         
     def get(self, key: int) -> int:
         if key not in self.mp:return -1
-        x=self.mp[key]
-        self.remove(x)
-        self.add(x)
-        return x.val
+        node=self.mp[key]
+        self.put(node.key,node.val)
+        return node.val 
         
-    def put(self, key: int, value: int) -> None:
-        if key not in self.mp:
-            x=Node(key,value)
-            self.add(x)
-            self.mp[key]=x
-            self.size+=1
-        else:
-            x=self.mp[key]
-            x.val=value
-            self.remove(x)
-            self.add(x)
-        if self.size>self.capacity:
-            self.size-=1
-            x=self.tail.prev
-            del self.mp[x.key]
-            self.remove(x)
 
-        
+    def put(self, key: int, value: int) -> None:
+        node=self.mp.get(key,Node(key,value))
+        node.val=value
+        self.delete(node)
+        node.next=self.head.next
+        node.prev=self.head
+        self.head.next.prev=node
+        self.head.next=node
+        self.sz-=1
+        self.mp[key]=node
+        if self.sz<0:
+            self.delete(self.tail.prev)
+    
+    def delete(self,node):
+        if node.key not in self.mp:return
+        node.prev.next=node.next
+        node.next.prev=node.prev
+        self.sz+=1
+        del self.mp[node.key]
         
 
 
