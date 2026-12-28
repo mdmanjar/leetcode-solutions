@@ -1,5 +1,9 @@
 # Write your MySQL query statement below
-SELECT
+with cte as(
+    select max(salary) as max_salary
+    from Employee
+)
+select 
      max(salary) as SecondHighestSalary
-FROM Employee
-where salary<(select max(salary) from Employee)
+from Employee
+where salary<(select max(max_salary) from cte)
