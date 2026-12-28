@@ -1,6 +1,7 @@
 # Write your MySQL query statement below
-select c.name as Customers
+select
+     c.name as 'Customers'
 from Customers c
-left join orders o
-on c.id=o.customerId
-where o.customerId is null;
+LEFT JOIN Orders o
+ON c.id=o.customerId
+where o.customerId is Null;
