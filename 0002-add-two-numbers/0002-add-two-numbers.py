@@ -4,23 +4,20 @@
 #         self.val = val
 #         self.next = next
 class Solution:
-    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:
-        head=ListNode()
+    def addTwoNumbers(self, l1: ListNode | None, l2: ListNode | None) -> ListNode | None:
+        head=ListNode(-1)
         temp=head
         carry=0
 
-        while l1 or l2 :
-            sm=carry
-            if l1:
-                sm+=l1.val
-                l1=l1.next
-            if l2:
-                sm+=l2.val
-                l2=l2.next
-            temp.next=ListNode(sm%10)
+        while l1 or l2:
+            sum=carry+(l1.val if l1 else 0)+(l2.val if l2 else 0)
+            temp.next=ListNode(sum%10)
             temp=temp.next
-            carry=sm//10
+            carry=sum//10
+            if l1:l1=l1.next
+            if l2:l2=l2.next
         if carry:
             temp.next=ListNode(carry)
         return head.next
+
         
