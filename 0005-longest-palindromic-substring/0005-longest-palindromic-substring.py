@@ -14,7 +14,7 @@ class Solution:
                 length=right-left+1
                 start=left
         for i in range(len(s)):
-
+            if length/2>len(s)-i+1:break
             check(i,i)
             check(i,i+1)
         return s[start:start+length]
