@@ -5,6 +5,7 @@
 #         self.next = next
 class Solution:
     def addTwoNumbers(self, l1: ListNode | None, l2: ListNode | None) -> ListNode | None:
+        if l1 is None or l1 is None:return l1 or l2
         head=ListNode(-1)
         temp=head
         carry=0
