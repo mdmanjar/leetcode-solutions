@@ -1,17 +1,3 @@
 # Write your MySQL query statement below
-WITH RankedSalaries AS (
-    SELECT
-        d.name AS Department,
-        e.name AS Employee,
-        e.salary AS Salary,
-        DENSE_RANK() OVER (PARTITION BY e.departmentId ORDER BY e.salary DESC) AS rnk
-    FROM Employee e
-    JOIN Department d
-        ON e.departmentId = d.id
-)
-SELECT
-    Department,
-    Employee,
-    Salary
-FROM RankedSalaries
-WHERE rnk <= 3;
+with cte as(select name,salary, dense_rank() over(partition by departmentId order by salary desc) as 'r',departmentId from Employee) 
+     select d.name as 'Department',c.name as 'Employee',c.salary as salary from cte c join Department d on c.departmentId=d.id where r in (1,2,3);
