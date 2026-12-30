@@ -1,58 +1,55 @@
 class dsu:
-    def __init__(self, n: int):
-        self.p = [-1] * n
 
-    def find(self, u: int) -> int:
-        if self.p[u] < 0:
-            return u
-        self.p[u] = self.find(self.p[u])
-        return self.p[u]
+    def __init__(self,n):
+        self.p=[-1]*n
+    
+    def union(self,a,b):
+        a=self.find(a)
+        b=self.find(b)
 
-    def union(self, a: int, b: int) -> bool:
-        a, b = self.find(a), self.find(b)
-        if a == b:
-            return False
-        if self.p[a] > self.p[b]:
-            a, b = b, a
-        self.p[a] += self.p[b]
-        self.p[b] = a
+        if a==b:return False
+        if self.p[a]>self.p[b]:
+            a,b=b,a
+        self.p[a]+=self.p[b]
+        self.p[b]=a
         return True
 
-
+    def find(self,a):
+        if self.p[a]<0:return a
+        self.p[a]=self.find(self.p[a])
+        return self.p[a]
+    
 class Solution:
     def findCriticalAndPseudoCriticalEdges(self, n: int, edges: list[list[int]]) -> list[list[int]]:
-        critical_edges = []
-        pseudo_critical_edges = []
+        edges=[(u,v,c,i) for i,(u,v,c) in enumerate(edges)]
+        edges.sort(key=lambda x:x[2])
 
-        # Store original index alongside (u, v, w) before sorting by weight
-        sorted_edges = sorted([(u, v, w, idx) for idx, (u, v, w) in enumerate(edges)], key=lambda x: x[2])
+        def mst(force=-1,skip=-1):
+            cost=0
+            count=0
+            uf=dsu(n)
+            if force!=-1:
+                u,v,c,_=edges[force]
+                uf.union(u,v)
+                cost+=c
+                count+=1
+            for i,(u,v,c,_) in enumerate(edges):
+                if i in (force,skip):continue
+                if uf.union(u,v):
+                    count+=1
+                    cost+=c
+                if count==n-1:break
 
-        def mst(must_idx=None, ignore_idx=None):
-            uf = dsu(n)
-            count = 0
-            weight = 0
+            return cost if count==n-1 else math.inf
+        base=mst()
+        pseudo_critical=[]
+        critical=[]
+        for i in range(len(edges)):
+            if base<mst(skip=i):
+                critical.append(edges[i][-1])
+            elif base==mst(force=i):
+                pseudo_critical.append(edges[i][-1])
+        return [critical,pseudo_critical]
 
-            if must_idx is not None:
-                u, v, w, _ = sorted_edges[must_idx]
-                weight += w
-                uf.union(u, v)
-                count += 1
 
-            for i, (u, v, w, _) in enumerate(sorted_edges):
-                if i == must_idx or i == ignore_idx:
-                    continue
-                if uf.union(u, v):
-                    count += 1
-                    weight += w
-
-            return weight if count == n - 1 else float('inf')
-
-        min_weight = mst()
-
-        for i, (_, _, _, orig_idx) in enumerate(sorted_edges):
-            if mst(ignore_idx=i) > min_weight:
-                critical_edges.append(orig_idx)
-            elif mst(must_idx=i) == min_weight:
-                pseudo_critical_edges.append(orig_idx)
-
-        return [critical_edges, pseudo_critical_edges]
+        
